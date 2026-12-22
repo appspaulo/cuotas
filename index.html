@@ -326,7 +326,7 @@ function showMsg(el, text) { el.textContent = text; el.hidden = !text; }
 
 function buildChips() {
   var box = $("chips"), html = "";
-  for (var n = 1; n <= 24; n++) {
+  for (var n = 1; n <= 36; n++) {
     html += '<button type="button" data-n="' + n + '"' + (n < 2 ? " disabled" : ' aria-pressed="' + (selected[n] ? "true" : "false") + '"') + ">" + n + "</button>";
   }
   box.innerHTML = html;
@@ -359,7 +359,7 @@ function load() {
     applyCompraUI();
     if (Array.isArray(o.selected)) {
       selected = {};
-      o.selected.forEach(function (n) { if (n >= 2 && n <= 24) selected[n] = 1; });
+      o.selected.forEach(function (n) { if (n >= 2 && n <= 36) selected[n] = 1; });
     }
   } catch (err) {}
 }
@@ -541,7 +541,7 @@ function fitText(ctx, text, maxW) {
 }
 
 function drawCard(data, hasLogo) {
-  var W = 1080, ROW = 118, DR = 88, TOP = 70, FOOT = 250, items = data.items, c = data.compra;
+  var W = 1080, ROW = 118, DR = 88, TOP = 70, FOOT = 300, items = data.items, c = data.compra;
   var logoW = 780, logoH = hasLogo ? Math.round(logoImg.height * logoW / logoImg.width) : 0;
   var yHead = TOP + logoH + 50;
   // Detalle de la compra (solo si se cargó): valor, transferencia, gasto del usado, total, permuta, entrega y saldo.
@@ -605,13 +605,17 @@ function drawCard(data, hasLogo) {
     ctx.fillText(moneyInt.format(it.c), W - 100, y + 72);
     ctx.textAlign = "left";
   });
-  // Pie con las redes de la agencia.
+  // Pie con los contactos y las redes de la agencia.
   var yF = H - FOOT + 30;
   ctx.fillStyle = LINE; ctx.fillRect(80, yF, W - 160, 3);
   ctx.fillStyle = INK; ctx.font = "500 32px " + BODY;
-  ctx.textAlign = "center";
-  ctx.fillText("Facebook: Pm Automotores", W / 2, yF + 70);
-  ctx.fillText("Instagram: Pm_automotoresch", W / 2, yF + 125);
+  ctx.textAlign = "left";
+  ctx.fillText("Gustavo: 2241-549880", 80, yF + 70);
+  ctx.fillText("Alejandro: 2241-499261", 80, yF + 125);
+  ctx.fillText("Marcos: 2241-687757", 80, yF + 180);
+  ctx.textAlign = "right";
+  ctx.fillText("Facebook: Pm Automotores", W - 80, yF + 70);
+  ctx.fillText("Instagram: Pm_automotoresch", W - 80, yF + 125);
   ctx.fillStyle = RED; ctx.fillRect(0, H - 16, W, 16);
   return cv;
 }
